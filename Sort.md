@@ -30,29 +30,33 @@ class Solution {
 - 문제 요점 : 1~1000의 원소로 구성된 배열 데이터를 가장 큰수로 정렬하여 String 출력
 - 문제 핵심 : 함정은 숫자배열이라는 점
 ~~~ java
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+// 모범 답안
 class Solution {
     public String solution(int[] numbers) {
-		// 숫자를 문자열로 변환
-		String[] result = new String[numbers.length];
-		for (int i = 0; i < numbers.length; i++) {
-			result[i] = String.valueOf(numbers[i]);
-		}
+        String answer = "";
 
-		// 정렬
-		Arrays.sort(result, (o1, o2) -> (o2 + o1).compareTo(o1 + o2));
-
-		// 0만 여러개 있는 배열의 경우 하나의 0만 리턴
-		if (result[0].equals("0")) {
-			return "0";
-		}
-
-		String answer = "";
-		// 정렬된 문자 하나로 합치기
-		for (String a : result) {
-			answer += a;
-		}
-		return answer;
+        List<Integer> list = new ArrayList<>();
+        for(int i = 0; i < numbers.length; i++) {
+            list.add(numbers[i]);
+        }
+        Collections.sort(list, (a, b) -> {
+            String as = String.valueOf(a), bs = String.valueOf(b);
+            return -Integer.compare(Integer.parseInt(as + bs), Integer.parseInt(bs + as));
+        });
+        StringBuilder sb = new StringBuilder();
+        for(Integer i : list) {
+            sb.append(i);
+        }
+        answer = sb.toString();
+        if(answer.charAt(0) == '0') {
+            return "0";
+        }else {
+            return answer;
+        }
     }
 }
 ~~~
