@@ -31,7 +31,7 @@ class Solution {
 - 입력 데이터 : 전화번호 String[]
 - 출력 데이터 : Boolean
 - 문제 요점 : 주어진 배열 내에 접두사가 같은 요소가 있으면 false, 없으면 true
-- 문제 핵심 : 이중배열, startsWith()<접두어를 찾는 방식은 더 있겠지만 이 경우가 가장 코드가 간결함>, 
+- 문제 핵심 : 이중배열, startsWith()
 
 ~~~java
 class Solution {
@@ -45,6 +45,41 @@ class Solution {
             }
         }
         return true;
+    }
+}
+~~~
+### 2. 위장
+- 레벨 : 2Lv
+- 입력 데이터 : {{의상 이름, 의상 종류}} String[][]
+- 출력 데이터 : Boolean
+- 문제 요점 : 의상들이 담긴 2차원 배열의 다른 옷 조합의 수를 리턴
+- 문제 핵심 : HashMap, getOrDefault(), keySet(), 경우의 수  
+
+~~~java
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+
+class Solution {
+    public int solution(String[][] clothes) {
+        //곱셈을 위해 초기값은 1 
+        int answer = 1; 
+
+        HashMap<String, Integer> clothesMap = new HashMap<String, Integer>();
+        for(int i =0; i<clothes.length; i++){
+            //의상종류, 갯수
+            clothesMap.put(clothes[i][1], clothesMap.getOrDefault(clothes[i][1], 0)+1);
+        }
+
+        //의상종류
+        Set<String> keySet = clothesMap.keySet(); 
+        
+        for(String key : keySet) {
+        	answer *= clothesMap.get(key)+1; 
+        }
+
+        //아무것도 안입는 경우의 수 제거
+        return answer-1; 
     }
 }
 ~~~
