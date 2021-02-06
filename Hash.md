@@ -53,7 +53,7 @@ class Solution {
 - 입력 데이터 : {{의상 이름, 의상 종류}} String[][]
 - 출력 데이터 : Boolean
 - 문제 요점 : 의상들이 담긴 2차원 배열의 다른 옷 조합의 수를 리턴
-- 문제 핵심 : HashMap, getOrDefault(), keySet(), 경우의 수  
+- 문제 핵심 : HashMap, Set, getOrDefault(), keySet(), 경우의 수  
 
 ~~~java
 import java.util.HashMap;
