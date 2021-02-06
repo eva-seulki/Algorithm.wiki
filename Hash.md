@@ -61,24 +61,30 @@ import java.util.HashSet;
 import java.util.Set;
 
 class Solution {
+    // String[][] clothes= {{"yellow_hat","headgear"},{"blue_sunglasses","eyewear"},{"green_turban","headgear"}};
+
     public int solution(String[][] clothes) {
         //곱셈을 위해 초기값은 1 
         int answer = 1; 
 
-        HashMap<String, Integer> clothesMap = new HashMap<String, Integer>();
+        HashMap<String, Integer> clothesMap = new HashMap<String, Integer>(); 
         for(int i =0; i<clothes.length; i++){
             //의상종류, 갯수
+            // [{"eyewear", 1}, {"headgear", 2}]
             clothesMap.put(clothes[i][1], clothesMap.getOrDefault(clothes[i][1], 0)+1);
         }
 
         //의상종류
+        // {"eyewear", "headgear"}
         Set<String> keySet = clothesMap.keySet(); 
         
+        //경우의 수 계산
+        // 1 * (1+1) * (2+1) - 1
         for(String key : keySet) {
         	answer *= clothesMap.get(key)+1; 
         }
 
-        //아무것도 안입는 경우의 수 제거
+        //아무것도 안 입는 경우의 수 제거
         return answer-1; 
     }
 }
