@@ -29,11 +29,12 @@ class Solution {
                 } else if(queue.size() == bridge_length) {
                     max -= queue.poll();
                 } else {
-                    // 맥스값 + 트럭무게가 > 다리 하중 : 큐에 0을 추가하고, 경과시간을 1 증가
+                    // 맥스값 + 트럭무게가 > 다리 하중 : 큐에 0을 추가(트럭을 더 태우지 않음)하고, 경과시간을 1 증가
                     if(max + el > weight) {
                         queue.offer(0);
                         answer++;
                     } else {
+                    // 맥스값 + 트럭무게가 <= 다리 하중 : 큐에 트럭을 추가하고, 현재 태우고 있는 무게(max)에도 더하고, 경과시간(answer) 1 증가
                         queue.offer(el);
                         max += el;
                         answer++;
