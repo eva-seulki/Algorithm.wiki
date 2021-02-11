@@ -43,3 +43,52 @@ for (int i = 0; i < m; i++) {
  a[v1].add(v2); a[v2].add(v1); 
 }
 ~~~
+- 인접행렬의 공간복잡도는 O(v^2)이고, 인접리스트는 O(V+E)라서 인접리스트가 더 효율적임  
+~~~java
+// 재귀를 통한 구현  
+public static void dfs(int[][] a, boolean[] c, int v) {
+ int n = a.length - 1;
+
+ c[v] = true;
+ System.out.print(v + " ");
+
+ for (int i = 1; i <= n; i++) {
+  if (a[v][i] == 1 && !c[i]) { 
+   dfs(a, c, i);
+  } 
+ }
+}
+
+// 스택을 통한 구현 
+public static void dfs(int[][] a, boolean[] c, int v, boolean flag) {
+ Stack<Integer> stack = new Stack<>();
+ int n = a.length - 1;
+
+ stack.push(v);
+ c[v] = true;
+ System.out.print(v + " ");
+
+ while (!stack.isEmpty()) {
+  int vv = stack.peek();
+  flag = false;
+  for (int i = 1; i <= n; i++) {
+   if (a[vv][i] == 1 && !c[i]) {
+    stack.push(i);
+    System.out.print(i + " ");
+    c[i] = true;
+    flag = true;
+
+    break; 
+   } 
+  }
+
+  if (!flag) {
+   stack.pop(); 
+  }
+ }
+}
+~~~  
+
+
+
+출처: https://mygumi.tistory.com/102 [마이구미의 HelloWorld]
