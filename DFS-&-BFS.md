@@ -1,16 +1,45 @@
 # DFS (Depth Firsth Search, 깊이 우선 탐색)
-##  일반적 구현 방법
-1. 재귀호출
-2. 스택 - 오버플로우 유의
-3. 인접행렬 or 인접리스트 
+## 그래프
+- 그래프는 정점과 간선으로 이루어진 자료구조의 일종임 G = (V, E)
+![](https://mblogthumb-phinf.pstatic.net/MjAxNzAxMzFfMTgx/MDAxNDg1ODQzNTQ4NTgz.nh0nifj5nlyy2jx7fer2oCErJLBPlTTWh_E7UpyGf1cg.-mKQRyyDUzyHWGrRziXyi7Ptosd-kBqWhJTqt7sbNFQg.JPEG.occidere/image_6319709181485828897310.jpg?type=w800)
+  
+## DFS 와 BFS
+![](https://t1.daumcdn.net/cfile/tistory/2254723E588084F830) 
+  
+- DFS는 스택을 사용, BFS는 큐를 사용함
+- 구현시, 인접행렬 또는 인접리스트를 사용
+- 인접행렬은 정점(V)이 n개일 때 N*N 이차원 배열로 나타낼 수 있음  
+![](https://t1.daumcdn.net/cfile/tistory/2767934E588089831D)  
+  
+### 인접행렬  
+- 인접행렬은 일반적으로 a라고 이름 지음
+- a[1][5] = 1이라는 의미는 정점 1과 5의 간선이 연결되어 있다는 뜻
+- 무방향이므로 a[5][1] = 1임을 알 수 있음
+- 가중치를 넣고 싶으면 1 대신 가중치를 넣으면 됌  
+~~~java
+int[][] a = new int[n + 1][n + 1]; 
 
-## 자동 미로 생성 또는 미로 탐색에 사용되는 DFS의 특징
-미로 탐색시 한 방향으로 갈 수 있을 때까지 계속 탐색
-막다른 곳에 도달하면 표식을 남기고 가장 가까운 갈림길로 돌아와 다시 탐색
-이런 방법으로 갈림길을 순차 탐색하여 목적지까지의 경로를 구함
+for (int i = 0; i < m; i++) { 
+ int v1 = sc.nextInt(); 
+ int v2 = sc.nextInt(); 
 
-- BFS 전에 DFS 한다
-- 모든 노드를 방문하고자 할 때 사용한다
-- 자기 자신을 호출하는 순환 알고리즘 형태 (재귀)
-- 노드 방문 여부를 반드시 검사하지 않을 경우 무한루프 위험
+ a[v1][v2] = 1; 
+ a[v2][v1] = 1; 
+}
+~~~  
+  
+### 인접리스트  
+![](https://t1.daumcdn.net/cfile/tistory/234EF83558808AF411)  
+- 정점에 연결된 간선들이 저장됌  
+~~~java
+ArrayList<Integer>[] a = (ArrayList<Integer>[]) new ArrayList[n + 1]; 
+for (int i = 0; i <= n; i++) {
+ a[i] = new ArrayList<>(); 
+} 
 
+for (int i = 0; i < m; i++) { 
+ int v1 = sc.nextInt();
+ int v2 = sc.nextInt();
+ a[v1].add(v2); a[v2].add(v1); 
+}
+~~~
