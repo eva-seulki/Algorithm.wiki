@@ -42,8 +42,28 @@ Collections.sort(list, String.CASE_INSENSITIVE_ORDER); // a, A, c, z
 Collections.sort(list, Collections.reverseOrder()); // z, c, a, A  
 ~~~
 
+## Comparator  
+- 시험에는 출제되진 않을 것 같지만,
+- 오름차순이 아닌 다른 방식 정렬을 원하면 Comparator 인터페이스를 구현해서 사용한다. 
+~~~java
+Actor[] arr = new Actor[] {
+ new Actor("박보검", 1993),
+ new Actor("유승호", 1991),
+ new Actor("차은우", 1996),
+ new Actor("서강준", 1994)
+};
 
+Arrays.sort(arr, new Comparator<Actor>(){
+ @Override
+ public int compare(Actor o1, Actor o2) {
+  int by1 = ((Actor) o1).birthYear;
+  int by1 = ((Actor) o2).birthYear;
+  return by1 > by2 ? - 1 : (by1 == by2 ? 0 : 1);
+ }
+});
+~~~
 
+참조 : https://makemethink.tistory.com/179
 
 ## 알고리즘 예제  
 ### 1. K번째 변수 (첨으로 맞춘 알고리즘.. ㅇ_ㅇ!)
@@ -70,7 +90,7 @@ class Solution {
 }
 ~~~
 
-### 1. 가장 큰 수
+### 2. 가장 큰 수
 - 레벨 : 2Lv
 - 입력 데이터 : int[]
 - 출력 데이터 : String
