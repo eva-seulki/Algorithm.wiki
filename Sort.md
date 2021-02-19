@@ -1,4 +1,51 @@
-## 정렬
+# 정렬  
+## Comparable  
+- 기본적인 정렬을 수행함, 숫자면 오름차순, 문자는 알파벳순
+- Primitive type, Integer, String, List 등 모두 Comparable 인터페이스를 implement함  
+
+### Arrays.sort();
+- byte[], char[], double[], float[], int[], long[], short[] 정렬하는 방법  
+~~~java
+String[] s = {"b", "A", "D", "C", "a", "F"};
+
+// 대소문자 구분한 정렬
+Arrays.sort(s); // A, C, D, F, a, b
+
+// 위 정렬된 데이터를 역순으로 출력 - 위치 바꿔주기
+for(int i = 0; i < s.length/2; i++) {
+ String tmp = s[i];
+ s[i] = s[(s.length - 1) - i];
+ s([s.length - 1) - i] = tmp;
+}
+
+// 대소문자 구분없이 정렬
+Arrays.sort(s, String.CASE_INSENSITIVE_ORDER); // a, A, b, C, D, F   
+~~~
+
+### Collections.sort();
+- ArrayList, LinkedList, Vector (= 즉, List 자료구조)의 정렬  
+~~~java
+List<String> list = new ArrayList<>();
+
+list.add("z");
+list.add("a");
+list.add("A");
+list.add("c");
+
+// default : 대소문자 구분해서 정렬
+Collections.sort(list); // A, a, c, z  
+
+// 대소문자 구분없이 정렬  
+Collections.sort(list, String.CASE_INSENSITIVE_ORDER); // a, A, c, z
+
+// 대소문자 구분하여 역순 정렬 
+Collections.sort(list, Collections.reverseOrder()); // z, c, a, A  
+~~~
+
+
+
+
+## 알고리즘 예제  
 ### 1. K번째 변수 (첨으로 맞춘 알고리즘.. ㅇ_ㅇ!)
 - 레벨 : 1Lv
 - 입력 데이터 : 주어진 int[],  조건 int[]
